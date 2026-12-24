@@ -1,0 +1,67 @@
+# The PyPI package: the same file as in this folder, with a command of its own.
+[build-system]
+requires = ["hatchling>=1.27", "hatch-fancy-pypi-readme>=24.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wechat-mcp-no-login"
+version = "0.1.0"
+description = "公众号 MCP，不用扫码、不用公众号后台：在 Claude Code、Cursor、Codex 里读微信公众号文章全文、历史文章、阅读数、点赞和评论，用搜一搜找文章。WeChat Official Accounts MCP server without login: articles, reads, likes, comments and search."
+dynamic = ["readme"]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "DataXAPI (Aurevant LLC)", email = "support@dataxapi.com" }]
+keywords = ["公众号", "公众号 MCP", "微信公众号", "公众号文章", "公众号阅读数", "wechat", "wechat-mcp", "weixin", "wechat official account", "mcp", "mcp-server", "model-context-protocol", "claude-code", "cursor", "codex", "dataxapi"]
+requires-python = ">=3.9"
+# Standard library only.
+dependencies = []
+classifiers = [
+  "Environment :: Console",
+  "Natural Language :: Chinese (Simplified)",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.scripts]
+wechat-mcp-no-login = "wechat_mcp_no_login:main"
+
+[project.urls]
+Homepage = "https://dataxapi.com/zh/?ref=pypi-wechat-mcp-no-login"
+Documentation = "https://dataxapi.com/zh/mcp/?ref=pypi-wechat-mcp-no-login"
+Source = "https://github.com/data-x-api/wechat-mcp-no-login"
+Issues = "https://github.com/data-x-api/wechat-mcp-no-login/issues"
+Pricing = "https://dataxapi.com/zh/pricing/?ref=pypi-wechat-mcp-no-login"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["LICENSE", "README.md", "server.py"]
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"server.py" = "wechat_mcp_no_login/__init__.py"
+
+# The page on PyPI is the README, with links that work from there. Prices outside code go into code: PyPI sets what
+# stands between two dollar signs as a formula.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\(#([^)\s]+)\)'
+replacement = '](https://github.com/data-x-api/wechat-mcp-no-login#\1)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|mailto:)([^)\s]+)\)'
+replacement = '](https://github.com/data-x-api/wechat-mcp-no-login/blob/main/\1)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\b(ref|button)=gh-wechat-mcp-no-login'
+replacement = '\1=pypi-wechat-mcp-no-login'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(?ms)(\$\d(?:[\d.,]*\d)?)(?=[^`\n]*(?:`[^`\n]*`[^`\n]*)*$)(?=(?:(?!```).)*(?:```(?:(?!```).)*```(?:(?!```).)*)*\Z)'
+replacement = '`\1`'
