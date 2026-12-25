@@ -13,7 +13,7 @@
 **Claude Code**
 
 ```bash
-claude mcp add wechat -s user -e DATAXAPI_API_KEY=dx_... -- uvx --from https://github.com/data-x-api/wechat-mcp-no-login/archive/refs/heads/main.tar.gz wechat-mcp-no-login
+claude mcp add wechat -s user -e DATAXAPI_API_KEY=dx_... -- uvx wechat-mcp-no-login
 ```
 
 **Cursor**：`~/.cursor/mcp.json`。Claude Desktop、Cherry Studio、Windsurf、Trae 等也是这一段。
@@ -23,7 +23,7 @@ claude mcp add wechat -s user -e DATAXAPI_API_KEY=dx_... -- uvx --from https://g
   "mcpServers": {
     "wechat": {
       "command": "uvx",
-      "args": ["--from", "https://github.com/data-x-api/wechat-mcp-no-login/archive/refs/heads/main.tar.gz", "wechat-mcp-no-login"],
+      "args": ["wechat-mcp-no-login"],
       "env": { "DATAXAPI_API_KEY": "dx_..." }
     }
   }
@@ -35,11 +35,11 @@ claude mcp add wechat -s user -e DATAXAPI_API_KEY=dx_... -- uvx --from https://g
 ```toml
 [mcp_servers.wechat]
 command = "uvx"
-args = ["--from", "https://github.com/data-x-api/wechat-mcp-no-login/archive/refs/heads/main.tar.gz", "wechat-mcp-no-login"]
+args = ["wechat-mcp-no-login"]
 env = { DATAXAPI_API_KEY = "dx_..." }
 ```
 
-不想装 uv：下载 [server.py](server.py) 一个文件，把上面的 `uvx --from https://github.com/data-x-api/wechat-mcp-no-login/archive/refs/heads/main.tar.gz wechat-mcp-no-login` 换成 `python3 /完整路径/server.py`。只用 Python 标准库，3.9 以上。
+不想装 uv：下载 [server.py](server.py) 一个文件，把上面的 `uvx wechat-mcp-no-login` 换成 `python3 /完整路径/server.py`。只用 Python 标准库，3.9 以上。
 
 接上以后直接用中文说：
 
@@ -119,7 +119,7 @@ env = { DATAXAPI_API_KEY = "dx_..." }
 A read-only MCP server for WeChat Official Accounts (公众号) that needs no WeChat login: no QR code, no admin account, no cookies. Seven tools let Claude Code, Cursor, Codex and other MCP clients find an account by name, list what it published, read an article in full, get its reads, likes and shares, read the featured comments, and search articles by keyword. $0.02 a call; errors are free.
 
 ```bash
-claude mcp add wechat -s user -e DATAXAPI_API_KEY=dx_... -- uvx --from https://github.com/data-x-api/wechat-mcp-no-login/archive/refs/heads/main.tar.gz wechat-mcp-no-login
+claude mcp add wechat -s user -e DATAXAPI_API_KEY=dx_... -- uvx wechat-mcp-no-login
 ```
 
 [Get a key](https://dataxapi.com/signin/?button=gh-wechat-mcp-no-login): $0.10 of free trial credit, 5 calls here, no card. Set `DATAXAPI_MAX_SPEND=1` to stop a session at $1. The JSON for Cursor and the TOML for Codex are above. It reads published articles only, not chats or Moments. Unofficial.
